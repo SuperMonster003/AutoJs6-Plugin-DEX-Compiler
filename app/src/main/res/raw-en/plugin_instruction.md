@@ -1,33 +1,58 @@
-# AutoJs6 DEX Compiler
+DEX Compiler compiles the JAR files that AutoJs6 scripts load: it uses a newer D8 compiler in a separate process to turn the Java classes in a JAR into DEX that Android can load. It has no screens and adds no script methods; once it is selected in the developer options, `runtime.loadJar()` hands the compilation to this plugin.
 
-This plugin lets AutoJs6 compile JAR files with D8 8.13.22 in a separate process. It supports `runtime.loadJar()` and the ordered compile-time classpath used by `runtime.loadJarWithClasspath()`.
+### Getting started
 
-## Before you enable it
+1. Make sure this plugin is enabled in the AutoJs6 Plugin Center.
+2. Open "Developer options" in AutoJs6: it is in the "Developer" category of the settings page, or long-press the app icon on the "About app and developer" page.
+3. Tap "Raw JAR compiler provider", choose the entry of this plugin (starting with `io.github.supermonster003.autojs6.plugin.dexcompiler`) and confirm.
+4. Call `runtime.loadJar()` in scripts as usual; see the examples below.
 
-- The plugin is disabled by default. Installing its APK does not change AutoJs6 behavior.
-- AutoJs6 build 5270 or later and Android 7.0 (API 24) or later are required. The classpath entry point requires a newer paired host build.
-- AutoJs6 and the plugin must have identical signatures. A mismatched plugin cannot be selected.
+### Main features
 
-## Enable the plugin
+- **Newer D8**: compiles with D8 8.13.22; the compiler is updated with this plugin, without upgrading AutoJs6 for it.
+- **Separate process**: compilation runs in this plugin's own process, so a compilation error does not affect AutoJs6 or other scripts.
+- **Automatic fallback**: when this plugin is unavailable, the compilation fails or times out, AutoJs6 retries the same JAR once with its built-in compiler; stopping a script on purpose does not trigger the fallback.
+- **Result cache**: AutoJs6 verifies and caches the compiled result, so loading the same JAR again does not compile it again.
 
-1. Install or upgrade the compatible AutoJs6 host, then install this plugin APK.
-2. In AutoJs6, open Settings > About app and developer, then long-press the app icon to enter the developer options.
-3. Open DEX compiler > Raw JAR compiler provider.
-4. Select this plugin's service component and confirm.
+### Using it in scripts
 
-The provider summary means the plugin is selected; a particular load may still use a cached result or the built-in fallback.
+This plugin adds no global objects; scripts are written the same way as with the built-in compiler. Taking jsoup as an example, load the JAR and import its classes:
 
-## Use and recovery
+```js
+runtime.loadJar("./libs/jsoup.jar");
+importClass(org.jsoup.Jsoup);
 
-Call `runtime.loadJar()` or `runtime.loadJarWithClasspath()` normally. The plugin adds no JavaScript global and cannot read the original script path.
+let document = Jsoup.parse("<p>AutoJs6</p>");
+console.log(document.text());
+```
 
-If the plugin is unavailable, busy, times out, fails compilation, or returns invalid output, AutoJs6 retries the same request with its built-in compiler at most once. A deliberate cancellation does not trigger fallback. To disable the plugin, select Built-in D8/dx on the same developer-options page and restart AutoJs6; uninstalling the host or clearing its data is unnecessary.
+When the JAR refers to classes outside it at compile time (for example some API stubs), use `runtime.loadJarWithClasspath()` to pass a compile-time classpath:
 
-## Safety and limits
+```js
+runtime.loadJarWithClasspath("./libs/program.jar", "./libs/compile-api-stubs.jar");
+```
 
-- Only the same-signature AutoJs6 host may bind the compiler service.
-- Input size, SHA-256, ZIP framing, entry paths, compression ratios, and class files are checked before compilation; AutoJs6 independently checks the returned DEX ZIP before caching or loading it.
-- Output is limited to 16 MiB and 64 contiguous `classes*.dex` entries.
-- The plugin requests no storage or network permission. It performs D8 compilation only, not R8 shrinking or obfuscation.
+- The JARs on the classpath are only used to resolve references during compilation and are not loaded; classes needed at run time must already be provided by Android or AutoJs6.
+- `.aar` and `.dex` files, and `runtime.loadJarWithR8()`, do not go through this plugin. It only compiles with D8 and does not shrink or obfuscate like R8.
 
-When reporting a problem, include the AutoJs6 build, plugin version, Android API, device ABI, reproduction steps, and the full script error. Remove private paths or sensitive content from logs before sharing them.
+### Requirements
+
+- Android 7.0 or later and AutoJs6 6.8.0 or later.
+- AutoJs6 and this plugin must have the same signature; otherwise this plugin does not appear in the selection list.
+- This plugin needs no storage or network permission and only reads the JAR that AutoJs6 hands to it.
+
+### FAQ
+
+**Why scripts behave the same after installation**
+
+This plugin has no effect by default. `runtime.loadJar()` hands the compilation to it only after it is selected under "Raw JAR compiler provider" in the developer options.
+
+**Turning this plugin off**
+
+Choose "Built-in D8/dx (experiment off; AAR always built-in)" under "Raw JAR compiler provider", confirm, and restart AutoJs6. There is no need to uninstall AutoJs6 or clear its data.
+
+**Why this plugin is missing from the selection list**
+
+The list only shows plugins that have the same signature as AutoJs6 and are enabled in the Plugin Center. Make sure both come from the same release source and that this plugin is not turned off.
+
+See [AutoJs6 documentation > Runtime](https://docs.autojs6.com/#/runtime) for the full description of the methods, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler) for more information.

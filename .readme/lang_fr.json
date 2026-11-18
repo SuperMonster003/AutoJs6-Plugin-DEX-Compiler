@@ -93,5 +93,49 @@
   "p_resource_layout": "`.python/generate_markdown.py` génère le README et le changelog intégré pour les 10 langues à partir des sources JSON ; pour modifier la documentation, éditez les sources JSON plutôt que le Markdown généré. Les chaînes d'interface Android sont gérées dans leurs répertoires de ressources respectifs",
   "h3_links": "Liens",
   "text_link_autojs6_docs": "Documentation AutoJs6",
-  "text_link_upstream": "Projet R8"
+  "text_link_upstream": "Projet R8",
+  "instruction_p_what": "DEX Compiler compile les fichiers JAR chargés par les scripts AutoJs6: il utilise un compilateur D8 plus récent dans un processus séparé pour transformer les classes Java d'un JAR en DEX qu'Android peut charger. Il n'a pas d'écran et n'ajoute aucune méthode de script; une fois sélectionné dans les options du développeur, `runtime.loadJar()` lui confie la compilation.",
+  "instruction_h3_start": "Prise en main",
+  "instruction_start_steps": [
+    "Vérifiez que ce plugin est activé dans le Centre des plugins d'AutoJs6.",
+    "Ouvrez \"Les options du développeur\" dans AutoJs6: elles se trouvent dans la catégorie \"Développeur\" de la page des réglages, ou appuyez longuement sur l'icône de l'application dans la page \"A propos de l'application et du développeur\".",
+    "Touchez \"Provider du compilateur JAR brut\", choisissez l'entrée de ce plugin (qui commence par `io.github.supermonster003.autojs6.plugin.dexcompiler`) et confirmez.",
+    "Appelez `runtime.loadJar()` dans les scripts comme d'habitude; voir les exemples ci-dessous."
+  ],
+  "instruction_h3_features": "Fonctionnalités principales",
+  "instruction_features": [
+    "**D8 plus récent**: compilation avec D8 8.13.22; le compilateur est mis à jour avec ce plugin, sans mettre à jour AutoJs6 pour autant.",
+    "**Processus séparé**: la compilation s'exécute dans le processus propre à ce plugin, si bien qu'une erreur de compilation n'affecte ni AutoJs6 ni les autres scripts.",
+    "**Repli automatique**: si ce plugin est indisponible, si la compilation échoue ou expire, AutoJs6 réessaie une fois le même JAR avec son compilateur intégré; l'arrêt volontaire d'un script ne déclenche pas le repli.",
+    "**Cache des résultats**: AutoJs6 vérifie puis met en cache le résultat compilé; charger de nouveau le même JAR ne le recompile pas."
+  ],
+  "instruction_h3_script": "Utilisation dans les scripts",
+  "instruction_p_script": "Ce plugin n'ajoute aucun objet global; les scripts s'écrivent comme avec le compilateur intégré. En prenant jsoup comme exemple, chargez le JAR puis importez ses classes:",
+  "instruction_p_script_classpath": "Si le JAR fait référence, à la compilation, à des classes qu'il ne contient pas (par exemple des stubs d'API), utilisez `runtime.loadJarWithClasspath()` pour transmettre un classpath de compilation:",
+  "instruction_script_notes": [
+    "Les JAR du classpath servent seulement à résoudre les références pendant la compilation et ne sont pas chargés; les classes utilisées à l'exécution doivent déjà être fournies par Android ou AutoJs6.",
+    "Les fichiers `.aar` et `.dex`, ainsi que `runtime.loadJarWithR8()`, ne passent pas par ce plugin. Il compile seulement avec D8 et ne réduit ni n'obfusque le code comme R8."
+  ],
+  "instruction_h3_requirements": "Prérequis",
+  "instruction_requirements": [
+    "Android 7.0 ou version ultérieure et AutoJs6 6.8.0 ou version ultérieure.",
+    "AutoJs6 et ce plugin doivent avoir la même signature; sinon ce plugin n'apparaît pas dans la liste de sélection.",
+    "Ce plugin n'a besoin d'aucune autorisation de stockage ou de réseau et lit seulement le JAR qu'AutoJs6 lui transmet."
+  ],
+  "instruction_h3_faq": "Questions fréquentes",
+  "instruction_faq": [
+    {
+      "q": "Raisons pour lesquelles les scripts se comportent de la même façon après l'installation",
+      "a": "Ce plugin n'a aucun effet par défaut. `runtime.loadJar()` ne lui confie la compilation qu'après sa sélection dans \"Provider du compilateur JAR brut\" des options du développeur."
+    },
+    {
+      "q": "Désactivation de ce plugin",
+      "a": "Choisissez \"D8/dx intégré (expérimentation désactivée; AAR toujours intégré)\" dans \"Provider du compilateur JAR brut\", confirmez, puis redémarrez AutoJs6. Il n'est pas nécessaire de désinstaller AutoJs6 ni d'effacer ses données."
+    },
+    {
+      "q": "Raisons pour lesquelles ce plugin est absent de la liste de sélection",
+      "a": "La liste n'affiche que les plugins qui ont la même signature qu'AutoJs6 et qui sont activés dans le Centre des plugins. Vérifiez que les deux proviennent de la même source de publication et que ce plugin n'est pas désactivé."
+    }
+  ],
+  "instruction_p_more": "Voir [Documentation AutoJs6 > Runtime]({{ docs_autojs6_url }}/#/runtime) pour la description complète des méthodes, et la [page du projet]({{ repo_url }}) pour plus d'informations."
 }

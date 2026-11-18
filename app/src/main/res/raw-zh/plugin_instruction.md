@@ -1,33 +1,58 @@
-# AutoJs6 DEX 编译器
+DEX Compiler 为 AutoJs6 编译脚本加载的 JAR: 在独立进程中使用较新的 D8 编译器, 把 JAR 中的 Java 类编译为 Android 可以加载的 DEX. 本插件没有界面, 也不增加新的脚本方法; 在开发者选项中选择本插件后, `runtime.loadJar()` 的编译即由本插件完成.
 
-本插件让 AutoJs6 在独立进程中使用 D8 8.13.22 编译 JAR, 支持 `runtime.loadJar()` 以及 `runtime.loadJarWithClasspath()` 使用的有序编译期 classpath.
+### 开始使用
 
-## 启用前须知
+1. 确认 AutoJs6 插件中心里本插件已启用.
+2. 在 AutoJs6 中打开 "开发者选项": 位于设置页的 "开发者" 分类, 也可以长按 "关于应用与开发者" 页面的应用图标进入.
+3. 点按 "Raw JAR 编译器 provider", 选择本插件对应的一项 (以 `io.github.supermonster003.autojs6.plugin.dexcompiler` 开头) 并确认.
+4. 在脚本中照常调用 `runtime.loadJar()`, 示例见下文.
 
-- 插件默认关闭. 仅安装 APK 不会改变 AutoJs6 的行为.
-- 需要 AutoJs6 build 5270 或更高版本, 以及 Android 7.0 (API 24) 或更高版本. classpath 入口需要更新的配对宿主构建.
-- AutoJs6 与插件必须具有相同签名. 签名不一致的插件无法被选中.
+### 主要功能
 
-## 启用插件
+- **较新的 D8**: 使用 D8 8.13.22 编译; 编译器随本插件更新, 不必为此升级 AutoJs6.
+- **独立进程**: 编译在本插件自己的进程中运行, 编译出错不影响 AutoJs6 与其他脚本.
+- **自动回退**: 本插件不可用, 编译失败或超时时, AutoJs6 对同一个 JAR 改用内置编译器重试一次; 主动停止脚本不会触发回退.
+- **结果缓存**: 编译结果经 AutoJs6 校验后缓存, 再次加载相同的 JAR 时不再编译.
 
-1. 安装或升级兼容的 AutoJs6, 然后安装本插件 APK.
-2. 在 AutoJs6 中打开 设置 > 关于应用与开发者, 长按应用图标进入开发者选项.
-3. 打开 DEX compiler > Raw JAR compiler provider.
-4. 选择本插件的服务组件并确认.
+### 在脚本中使用
 
-provider 摘要表示本插件已被选中; 某次加载仍可能直接命中缓存, 或使用内置回退.
+本插件不增加新的全局对象, 脚本写法与使用内置编译器时相同. 以 jsoup 为例, 加载 JAR 后导入其中的类:
 
-## 使用与恢复
+```js
+runtime.loadJar("./libs/jsoup.jar");
+importClass(org.jsoup.Jsoup);
 
-像平常一样调用 `runtime.loadJar()` 或 `runtime.loadJarWithClasspath()` 即可. 插件不会添加 JavaScript 全局对象, 也无法读取脚本的原始路径.
+let document = Jsoup.parse("<p>AutoJs6</p>");
+console.log(document.text());
+```
 
-若插件不可用, 正忙, 超时, 编译失败或返回无效输出, AutoJs6 会用内置编译器对同一请求至多重试一次. 主动取消不会触发回退. 若要停用插件, 请在同一开发者选项页面选择 Built-in D8/dx, 然后重启 AutoJs6; 无需卸载宿主或清除宿主数据.
+JAR 编译时引用了不在其中的类 (例如某些 API 的存根) 时, 改用 `runtime.loadJarWithClasspath()` 传入编译期 classpath:
 
-## 安全与限制
+```js
+runtime.loadJarWithClasspath("./libs/program.jar", "./libs/compile-api-stubs.jar");
+```
 
-- 只有相同签名的 AutoJs6 宿主可以绑定编译服务.
-- 编译前会检查输入大小, SHA-256, ZIP 帧结构, 条目路径, 压缩比与 class 文件; AutoJs6 会在缓存或加载前独立检查返回的 DEX ZIP.
-- 输出最大为 16 MiB, 且最多包含 64 个连续的 `classes*.dex` 条目.
-- 插件不请求存储或网络权限. 它只执行 D8 编译, 不执行 R8 压缩或混淆.
+- classpath 中的 JAR 只在编译时用于解析引用, 不会被加载; 运行时用到的类须已由 Android 系统或 AutoJs6 提供.
+- `.aar` 与 `.dex` 文件, 以及 `runtime.loadJarWithR8()` 不经过本插件. 本插件只做 D8 编译, 不做 R8 的压缩与混淆.
 
-反馈问题时, 请附上 AutoJs6 build, 插件版本, Android API, 设备 ABI, 复现步骤与完整脚本错误. 分享日志前请移除私有路径与敏感内容.
+### 运行要求
+
+- Android 7.0 或更高版本, AutoJs6 6.8.0 或更高版本.
+- AutoJs6 与本插件须使用相同的签名; 签名不同时, 选择列表中不会出现本插件.
+- 本插件不需要存储与网络权限, 只读取 AutoJs6 交给它的 JAR.
+
+### 常见问题
+
+**安装后脚本行为没有变化的原因**
+
+本插件默认不生效. 在开发者选项的 "Raw JAR 编译器 provider" 中选择本插件后, `runtime.loadJar()` 才会交给本插件编译.
+
+**停用本插件的方法**
+
+在 "Raw JAR 编译器 provider" 中选择 "内置 D8/dx (实验关闭; AAR 始终内置)" 并确认, 然后重启 AutoJs6. 无需卸载 AutoJs6 或清除数据.
+
+**选择列表中没有本插件的原因**
+
+列表只显示与 AutoJs6 签名相同, 且在插件中心已启用的插件. 请确认两者来自同一发布来源, 且本插件没有被关闭.
+
+方法的完整说明见 [AutoJs6 文档 > 运行时 (Runtime)](https://docs.autojs6.com/#/runtime), 其他信息见 [项目主页](https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler).

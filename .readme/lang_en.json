@@ -93,5 +93,49 @@
   "p_resource_layout": "`.python/generate_markdown.py` generates the README and in-app changelog for all 10 languages from the JSON sources; to change the documentation, edit the JSON sources rather than the generated Markdown. Android UI strings are managed in their respective resource directories",
   "h3_links": "Links",
   "text_link_autojs6_docs": "AutoJs6 documentation",
-  "text_link_upstream": "R8 project"
+  "text_link_upstream": "R8 project",
+  "instruction_p_what": "DEX Compiler compiles the JAR files that AutoJs6 scripts load: it uses a newer D8 compiler in a separate process to turn the Java classes in a JAR into DEX that Android can load. It has no screens and adds no script methods; once it is selected in the developer options, `runtime.loadJar()` hands the compilation to this plugin.",
+  "instruction_h3_start": "Getting started",
+  "instruction_start_steps": [
+    "Make sure this plugin is enabled in the AutoJs6 Plugin Center.",
+    "Open \"Developer options\" in AutoJs6: it is in the \"Developer\" category of the settings page, or long-press the app icon on the \"About app and developer\" page.",
+    "Tap \"Raw JAR compiler provider\", choose the entry of this plugin (starting with `io.github.supermonster003.autojs6.plugin.dexcompiler`) and confirm.",
+    "Call `runtime.loadJar()` in scripts as usual; see the examples below."
+  ],
+  "instruction_h3_features": "Main features",
+  "instruction_features": [
+    "**Newer D8**: compiles with D8 8.13.22; the compiler is updated with this plugin, without upgrading AutoJs6 for it.",
+    "**Separate process**: compilation runs in this plugin's own process, so a compilation error does not affect AutoJs6 or other scripts.",
+    "**Automatic fallback**: when this plugin is unavailable, the compilation fails or times out, AutoJs6 retries the same JAR once with its built-in compiler; stopping a script on purpose does not trigger the fallback.",
+    "**Result cache**: AutoJs6 verifies and caches the compiled result, so loading the same JAR again does not compile it again."
+  ],
+  "instruction_h3_script": "Using it in scripts",
+  "instruction_p_script": "This plugin adds no global objects; scripts are written the same way as with the built-in compiler. Taking jsoup as an example, load the JAR and import its classes:",
+  "instruction_p_script_classpath": "When the JAR refers to classes outside it at compile time (for example some API stubs), use `runtime.loadJarWithClasspath()` to pass a compile-time classpath:",
+  "instruction_script_notes": [
+    "The JARs on the classpath are only used to resolve references during compilation and are not loaded; classes needed at run time must already be provided by Android or AutoJs6.",
+    "`.aar` and `.dex` files, and `runtime.loadJarWithR8()`, do not go through this plugin. It only compiles with D8 and does not shrink or obfuscate like R8."
+  ],
+  "instruction_h3_requirements": "Requirements",
+  "instruction_requirements": [
+    "Android 7.0 or later and AutoJs6 6.8.0 or later.",
+    "AutoJs6 and this plugin must have the same signature; otherwise this plugin does not appear in the selection list.",
+    "This plugin needs no storage or network permission and only reads the JAR that AutoJs6 hands to it."
+  ],
+  "instruction_h3_faq": "FAQ",
+  "instruction_faq": [
+    {
+      "q": "Why scripts behave the same after installation",
+      "a": "This plugin has no effect by default. `runtime.loadJar()` hands the compilation to it only after it is selected under \"Raw JAR compiler provider\" in the developer options."
+    },
+    {
+      "q": "Turning this plugin off",
+      "a": "Choose \"Built-in D8/dx (experiment off; AAR always built-in)\" under \"Raw JAR compiler provider\", confirm, and restart AutoJs6. There is no need to uninstall AutoJs6 or clear its data."
+    },
+    {
+      "q": "Why this plugin is missing from the selection list",
+      "a": "The list only shows plugins that have the same signature as AutoJs6 and are enabled in the Plugin Center. Make sure both come from the same release source and that this plugin is not turned off."
+    }
+  ],
+  "instruction_p_more": "See [AutoJs6 documentation > Runtime]({{ docs_autojs6_url }}/#/runtime) for the full description of the methods, and the [project homepage]({{ repo_url }}) for more information."
 }
