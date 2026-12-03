@@ -317,7 +317,7 @@ Le développement avance par étapes, et R0 à R5 sont terminées dans le périm
 
 # v1.1.5
 
-###### 2026/12/03
+###### 2026/12/04
 
 * `Amélioration` Réécriture des instructions affichées dans le Centre des plugins en cinq parties: prise en main, fonctionnalités principales, utilisation dans les scripts, prérequis et questions fréquentes
 * `Amélioration` Remplacement des liens vers autojs6.com par leurs adresses GitHub (ce domaine expire en mars 2027)
