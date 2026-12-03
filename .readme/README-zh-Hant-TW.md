@@ -305,7 +305,7 @@ build 5270 是 V1.0 的最低主程式要求; `runtime.loadJarWithClasspath()` �
 
 ******
 
-開發按階段推進, R0 至 R5 均已在目前授權邊界內完成並留有可複核證據. R5.2 的有界平行候選仍為 `NOT_PROMOTED`, 因為修正後的三個程序冷啟動快取命中 added P95 延遲格均超過 100 ms. R5.3 凍結了搭載 D8 8.13.22 的 v1.1.0, 並在 API 24/x86、API 34/x86_64 與 API 35/arm64 的代表性真實 provider classpath 格通過; 雙乾淨目錄調查中 54 個產出格的跨目錄輸出摘要差異為 0, 同時維持 `determinismClaim=NOT_CLAIMED`. R5.4 已按 owner 明確決定收口: 獨立 R8 provider 的現有 prerelease 已轉為 non-prerelease Release, 但儲存庫繼續保持 Private; 儲存庫公開化、配對 AutoJs6 build 5276 的公開發布與官方外掛索引手動登記均未執行, 並整體移交未來獨立 R8 G9 Public Gate. 這不是公開發布, 也不改變外掛預設關閉狀態. 各條目的完成定義與證據見:
+開發按階段推進, R0 至 R5 均已在目前授權邊界內完成並留有可複核證據. R5.2 的有界平行候選仍為 `NOT_PROMOTED`, 因為修正後的三個程序冷啟動快取命中 added P95 延遲格均超過 100 ms. R5.3 凍結了搭載 D8 8.13.22 的 v1.1.0, 並在 API 24/x86、API 34/x86_64 與 API 35/arm64 的代表性真實 provider classpath 格通過; 雙乾淨目錄調查中 54 個產出格的跨目錄輸出摘要差異為 0, 同時維持 `determinismClaim=NOT_CLAIMED`. R5.4 已按 owner 明確決定收口: 獨立 R8 provider 的現有 prerelease 已轉為 non-prerelease Release, 但儲存庫繼續保持 Private; 儲存庫公開化、配對 AutoJs6 build 5276 的公開發布與官方外掛索引手動登記均未執行. 這不是公開發布, 也不改變外掛預設關閉狀態. 各條目的完成定義與證據見:
 
 - [查看可勾選的 ROADMAP.md](https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler/blob/master/ROADMAP.md)
 
