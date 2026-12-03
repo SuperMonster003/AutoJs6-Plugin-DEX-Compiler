@@ -55,4 +55,4 @@ runtime.loadJarWithClasspath("./libs/program.jar", "./libs/compile-api-stubs.jar
 
 リストには AutoJs6 と同じ署名を持ち, プラグインセンターで有効になっているプラグインだけが表示されます. 両者が同じ配布元のものであること, 本プラグインがオフになっていないことを確認してください.
 
-メソッドの詳しい説明は [AutoJs6 ドキュメント > ランタイム (Runtime)](https://docs.autojs6.com/#/runtime) を, その他の情報は [プロジェクトページ](https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler) を参照してください.
+メソッドの詳しい説明は [AutoJs6 ドキュメント > ランタイム (Runtime)](https://supermonster003.github.io/AutoJs6-Documentation/#/runtime) を, その他の情報は [プロジェクトページ](https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler) を参照してください.

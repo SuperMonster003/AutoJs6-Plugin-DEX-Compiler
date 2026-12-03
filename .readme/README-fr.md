@@ -397,7 +397,7 @@ app/src/main/res/values-*/strings.xml
 
 ******
 
-- Documentation AutoJs6: https://docs.autojs6.com
+- Documentation AutoJs6: https://supermonster003.github.io/AutoJs6-Documentation
 - Projet R8: https://r8.googlesource.com/r8
 
 

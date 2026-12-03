@@ -55,4 +55,4 @@ runtime.loadJarWithClasspath("./libs/program.jar", "./libs/compile-api-stubs.jar
 
 В списке показываются только плагины с той же подписью, что и у AutoJs6, включённые в Центре плагинов. Убедитесь, что оба приложения получены из одного источника выпусков и что плагин не выключен.
 
-Полное описание методов см. в [Документация AutoJs6 > Runtime](https://docs.autojs6.com/#/runtime), дополнительные сведения - на [странице проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler).
+Полное описание методов см. в [Документация AutoJs6 > Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/runtime), дополнительные сведения - на [странице проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler).

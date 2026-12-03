@@ -1,7 +1,7 @@
 {
   "repo_url": "https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler",
   "repo_slug": "SuperMonster003/AutoJs6-Plugin-DEX-Compiler",
-  "docs_autojs6_url": "https://docs.autojs6.com",
+  "docs_autojs6_url": "https://supermonster003.github.io/AutoJs6-Documentation",
   "upstream_url": "https://r8.googlesource.com/r8",
   "plugin_action": "org.autojs.plugin.DEX_COMPILER",
   "host_package": "org.autojs.autojs6",

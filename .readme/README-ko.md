@@ -397,7 +397,7 @@ app/src/main/res/values-*/strings.xml
 
 ******
 
-- AutoJs6 문서: https://docs.autojs6.com
+- AutoJs6 문서: https://supermonster003.github.io/AutoJs6-Documentation
 - R8 프로젝트: https://r8.googlesource.com/r8
 
 

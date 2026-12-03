@@ -55,4 +55,4 @@ runtime.loadJarWithClasspath("./libs/program.jar", "./libs/compile-api-stubs.jar
 
 列表只显示与 AutoJs6 签名相同, 且在插件中心已启用的插件. 请确认两者来自同一发布来源, 且本插件没有被关闭.
 
-方法的完整说明见 [AutoJs6 文档 > 运行时 (Runtime)](https://docs.autojs6.com/#/runtime), 其他信息见 [项目主页](https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler).
+方法的完整说明见 [AutoJs6 文档 > 运行时 (Runtime)](https://supermonster003.github.io/AutoJs6-Documentation/#/runtime), 其他信息见 [项目主页](https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler).

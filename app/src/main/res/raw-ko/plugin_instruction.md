@@ -55,4 +55,4 @@ runtime.loadJarWithClasspath("./libs/program.jar", "./libs/compile-api-stubs.jar
 
 목록에는 AutoJs6와 서명이 같고 플러그인 센터에서 활성화된 플러그인만 표시됩니다. 두 앱이 같은 배포처에서 왔는지, 이 플러그인이 꺼져 있지 않은지 확인하십시오.
 
-메서드의 전체 설명은 [AutoJs6 문서 > 런타임 (Runtime)](https://docs.autojs6.com/#/runtime)을, 그 밖의 정보는 [프로젝트 페이지](https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler)를 참고하십시오.
+메서드의 전체 설명은 [AutoJs6 문서 > 런타임 (Runtime)](https://supermonster003.github.io/AutoJs6-Documentation/#/runtime)을, 그 밖의 정보는 [프로젝트 페이지](https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler)를 참고하십시오.

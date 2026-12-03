@@ -55,4 +55,4 @@ Choose "Built-in D8/dx (experiment off; AAR always built-in)" under "Raw JAR com
 
 The list only shows plugins that have the same signature as AutoJs6 and are enabled in the Plugin Center. Make sure both come from the same release source and that this plugin is not turned off.
 
-See [AutoJs6 documentation > Runtime](https://docs.autojs6.com/#/runtime) for the full description of the methods, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler) for more information.
+See [AutoJs6 documentation > Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/runtime) for the full description of the methods, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler) for more information.

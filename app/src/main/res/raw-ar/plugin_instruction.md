@@ -55,4 +55,4 @@ runtime.loadJarWithClasspath("./libs/program.jar", "./libs/compile-api-stubs.jar
 
 تعرض القائمة فقط الإضافات التي لها توقيع AutoJs6 نفسه والمفعّلة في مركز الإضافات. تأكد من أن الاثنين من مصدر الإصدار نفسه وأن هذه الإضافة غير متوقفة.
 
-الوصف الكامل للدوال في [وثائق AutoJs6 > Runtime](https://docs.autojs6.com/#/runtime), ومعلومات أخرى في [صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler).
+الوصف الكامل للدوال في [وثائق AutoJs6 > Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/runtime), ومعلومات أخرى في [صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler).

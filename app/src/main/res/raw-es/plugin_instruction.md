@@ -55,4 +55,4 @@ Elija "D8/dx integrado (experimento desactivado; AAR siempre integrado)" en "Pro
 
 La lista solo muestra los plugins que tienen la misma firma que AutoJs6 y están activados en el Centro de plugins. Compruebe que ambos proceden de la misma fuente de publicación y que este plugin no está desactivado.
 
-Consulte [Documentación de AutoJs6 > Runtime](https://docs.autojs6.com/#/runtime) para la descripción completa de los métodos y la [página del proyecto](https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler) para más información.
+Consulte [Documentación de AutoJs6 > Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/runtime) para la descripción completa de los métodos y la [página del proyecto](https://github.com/SuperMonster003/AutoJs6-Plugin-DEX-Compiler) para más información.
